@@ -14,6 +14,10 @@ BacktestResult run_backtest(const std::vector<Candle>& candles, const std::vecto
         throw std::invalid_argument("run_backtest: bad input sizes");
     }
 
+    if (!(config.slippage_rate >= 0.0 && config.slippage_rate < 1.0)) {
+        throw std::invalid_argument("run_backtest: bad slippage rate");
+    }
+
     Account account(config.cash, config.fee_rate);
     BacktestResult result;
     result.equity.push_back(config.cash);
@@ -24,7 +28,7 @@ BacktestResult run_backtest(const std::vector<Candle>& candles, const std::vecto
     int paused = 0;
 
     const auto sell = [&](Price price) {
-        const Fill fill = account.sell_all(price);
+        const Fill fill = account.sell_all(std::llround(static_cast<double>(price) * (1.0 - config.slippage_rate)));
         if (fill.quantity > 0) {
             ++result.sells;
             result.fees += fill.fee;
@@ -43,7 +47,7 @@ BacktestResult run_backtest(const std::vector<Candle>& candles, const std::vecto
         } else if (account.units() == 0 && paused == 0 && signal.buy_fraction > 0.0 &&
                    open < signal.upper && open > signal.lower) {
             const double fraction = halve ? signal.buy_fraction * 0.5 : signal.buy_fraction;
-            const Fill fill = account.buy(day.open, fraction);
+            const Fill fill = account.buy(std::llround(open * (1.0 + config.slippage_rate)), fraction);
             if (fill.quantity > 0) {
                 ++result.buys;
                 held_today = true;

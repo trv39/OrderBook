@@ -114,3 +114,13 @@ foreach(name bench_workers bench_latency)
     target_compile_options(${name} PRIVATE -O2 -Wall -Wextra -Wpedantic)
     target_link_libraries(${name} PRIVATE Threads::Threads)
 endforeach()
+
+add_checked_test(test_slippage src/order_book.cpp src/account.cpp src/indicators.cpp src/volatility.cpp
+                 src/bollinger.cpp src/strategy.cpp src/backtest.cpp)
+set_tests_properties(test_slippage PROPERTIES FAIL_REGULAR_EXPRESSION "FAIL")
+
+add_executable(run_slippage src/run_slippage.cpp src/candle_loader.cpp src/order_book.cpp src/account.cpp
+               src/indicators.cpp src/volatility.cpp src/bollinger.cpp src/strategy.cpp src/backtest.cpp
+               src/metrics.cpp)
+target_include_directories(run_slippage PRIVATE include)
+target_compile_options(run_slippage PRIVATE -O2 -Wall -Wextra -Wpedantic)

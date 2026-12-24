@@ -11,6 +11,7 @@ struct BacktestConfig {
     double cash{10000.0};
     double fee_rate{0.001};
     std::size_t first_day{120};
+    double slippage_rate{0.0};
 };
 
 struct BacktestResult {

@@ -61,10 +61,17 @@ The strategy does worse than the same size buy and hold. Its smaller drawdown ag
 
 ## Limits
 
-Backtest fills are artificial and no slippage is modelled. Replay copies the top 20 price levels, not individual orders, from a saved file. Benchmarks use synthetic orders.
+Backtest fills are artificial. Slippage is an assumed setting, off by default. Replay copies the top 20 price levels, not individual orders, from a saved file. Benchmarks use synthetic orders.
 
 The data files are not included. The test_loader test and the backtests need them in data/raw.
 
 To download the daily candle data (Python 3, no extra packages):
 
     python3 tools/download.py
+
+## Slippage test
+
+Run ./build/run_slippage. Strategy return at 0%, 0.05% and 0.1% assumed slippage:
+
+* BTC: -21.59%, -38.51%, -43.72%
+* ETH: -39.42%, -42.51%, -45.81%
