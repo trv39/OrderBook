@@ -1,0 +1,12 @@
+build/
+data/
+.venv/
+*.backup*
+*.dSYM/
+race
+race.cpp
+out.txt
+add_exposure.py
+add_timing.py
+.DS_Store
+INTERVIEW.md
